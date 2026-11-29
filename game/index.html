@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="brand">TUMBLE&nbsp;YARD</div>
+    <div class="tools" id="tools">
+      <button data-tool="block" title="Wooden crate [1]"><span class="sw crate"></span>Block</button>
+      <button data-tool="plank" title="Drag to size a beam [2]"><span class="sw plank"></span>Plank</button>
+      <button data-tool="ball" title="Bouncy ball [3]"><span class="sw ball"></span>Ball</button>
+      <button data-tool="wheel" title="Rolling wheel [4]"><span class="sw wheel"></span>Wheel</button>
+      <button data-tool="rope" title="Click two points to tie a rope [5]"><span class="sw rope"></span>Rope</button>
+      <button data-tool="egg" title="Fragile egg [6]"><span class="sw egg"></span>Egg</button>
+      <button data-tool="grab" title="Drag parts around [7]"><span class="sw grab"></span>Grab</button>
+      <button data-tool="erase" title="Click a part to remove it [8]"><span class="sw erase"></span>Erase</button>
+    </div>
+    <div class="actions">
+      <button id="btn-quake" title="Shake the yard [Q]">Quake</button>
+      <button id="btn-pause" title="Pause / resume [Space]">Pause</button>
+      <button id="btn-gravity" title="Toggle gravity [G]">Gravity: On</button>
+      <button id="btn-clear" title="Clear all parts [C]">Clear</button>
+      <button id="btn-help" title="How to play [H]">?</button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="banner" class="hidden"></div>
+    <aside id="panel">
+      <div id="score-box">
+        <div class="score-line"><span>Score</span><b id="score">0</b></div>
+        <div class="score-line"><span>Parts</span><b id="part-count">0</b></div>
+        <div class="score-line"><span>Stars</span><b id="stars">☆☆☆</b></div>
+      </div>
+      <div id="challenges">
+        <h2>Yard Challenges</h2>
+        <ul>
+          <li id="ch-bridge"><span class="mark">○</span><div><b>Bridge the Gap</b><i>Span the canyon with a beam</i></div></li>
+          <li id="ch-egg"><span class="mark">○</span><div><b>Egg Guard</b><i>Quake the yard, keep the egg safe</i></div></li>
+          <li id="ch-basket"><span class="mark">○</span><div><b>Into the Basket</b><i>Drop a ball in the basket</i></div></li>
+        </ul>
+      </div>
+      <div id="tip">Tip: drag with the Plank tool to size a beam. Snap its ends onto other parts to weld them together.</div>
+    </aside>
+  </div>
+  <div id="help" class="hidden">
+    <h2>How to play</h2>
+    <p>Build anything from blocks, beams, balls, wheels and rope, then watch gravity do its work. Weld beams onto other parts by starting or ending a drag near them.</p>
+    <ul>
+      <li><b>1–8</b> pick a tool &nbsp;·&nbsp; <b>Mouse</b> place / drag / erase</li>
+      <li><b>Q</b> quake &nbsp;·&nbsp; <b>Space</b> pause &nbsp;·&nbsp; <b>G</b> gravity on/off</li>
+      <li><b>C</b> clear the yard &nbsp;·&nbsp; <b>R</b> reset the starter scene</li>
+      <li><b>H</b> close this help</li>
+    </ul>
+    <p>Earn stars: bridge the canyon, guard the egg through a quake, and drop a ball in the basket. A star is +100 points.</p>
+    <button id="btn-close-help">Got it</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
